@@ -1,0 +1,474 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Glass+Antiqua&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Roboto', sans-serif;
+}
+
+/* HEADER */
+
+header{
+    background-image: url(../media/background.png);
+    opacity: 0.87;
+    width: 100%;
+    height: 100vh;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.title{
+    background-color: #000000;
+}
+
+.title h1{
+    text-align: center;
+    text-shadow: -2px 2px 2px #ffffff;
+    font-family: 'Playfair Display', serif;
+    color: #ff3d00;
+}
+.logo{
+    color: #fff;
+    font-size: 1.3em;
+    letter-spacing: -1.5px;
+    text-decoration: none;
+}
+.nav-container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: black;
+    color: #f9f9f9;
+    padding: 1em;
+    position: relative;
+}
+.nav-container nav{
+    display: flex;
+}
+.nav-container ul{
+    list-style: none; 
+    display: flex;
+    padding: 0;
+    margin: 0;
+}
+.nav-container ul li{
+    position: relative;
+}
+.nav-container li a{
+    color: white;
+    padding: .5em 1em;
+    text-decoration: none;
+    display: block;
+}
+
+.nav-container li a:hover{
+    color: #ff3d00;
+}
+
+.nav-container ul ul{
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 180px;
+    padding: 0;
+    margin: 0;
+    background: black;
+    list-style: none;
+    z-index: 1000;
+}
+
+.nav-container ul li:hover > ul{
+    display: block;
+    border-top: 1px solid #fff;
+}
+
+.nav-container ul ul li{
+    width: 9em;
+}
+.nav-container ul ul ul{
+    left: 100%;
+    top: 0;
+}
+
+form{
+    height: 1.2em;
+    display: flex;
+    border-radius: 2px;
+    background-color: #1e232b;
+    border: 1px solid rgba(155, 155, 155, 0.2);
+}
+
+.search-data{
+    padding: 0.5em;
+    font-size: .8em;
+    border: 2px;
+}
+
+form button{
+    padding: 0 1em;
+    background: #ff3d00;
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+    color: #fff;
+    border-radius: 2px;
+}
+
+.menu-bar{
+    display: none;
+}
+
+.menu-icon{
+    width: 3em;
+    color: #fff;
+    text-align: center;
+    font-size: 1.2em;
+    cursor: pointer;
+    display: none;   
+}
+
+/* FEATURED RECIPES */
+
+.featured-recipes {
+    padding: 2rem;
+    text-align: center;
+}
+.featured-recipes h2, .newsletter h2 {
+    font-family: 'Migra', sans-serif;
+    font-size: 2em;
+    color: #ff7850;
+    margin: 0;
+}
+.cards {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+.card {
+    background: #f9f9f9;
+    border-radius: 5px;
+    width: 15em;
+    margin: 1rem;
+    overflow: hidden;
+}
+.card img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+.card button {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    background-color: #000000;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background-color: #ff3d00;
+    color: #000000;
+}
+
+/*NEWSLETTER*/
+
+.newsletter {
+    padding: 2em;
+    background: #faf5f5;
+    display: block;
+    align-items: center;
+    text-align: center;
+}
+
+.newsletter input[type="email"] {
+    padding: 0.5rem;
+    width: 20em;
+    margin-top: 2.5em;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+}
+.newsletter button {
+    padding: 0.5em 1em;
+    background-color: #057805;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Footer */
+
+.footer {
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: #057805;
+    color: #fff;
+}
+.footer .column {
+    flex: 1;
+    text-align: center;
+}
+.footer .column a {
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    margin: 0.5rem 0;
+}
+
+/* Recipes */
+
+h1{
+    font-family: 'Playfair Display', serif;
+    text-align: left;
+    padding: 1.5em 0em 1em 2em;
+    font-size: 2em;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 2.15em;
+}
+ol, li{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.trending-recipes{
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* Larger photo takes 2 fractions, others 1 each */
+  grid-template-rows: 1fr 1fr;
+  grid-gap: .5em; /* Spacing between the photos */
+  width: 80%; /* Centered and responsive */
+  margin: 0 auto; /* Center the grid on the page */
+  align-items: center;
+}
+.big-photo{
+  position: relative;
+  grid-column: 1 / 2; /* Big photo occupies the first column */
+  grid-row: 1 / 3; /* Big photo spans both rows */
+}
+.big-photo a{
+  text-decoration: none;
+  color: #f9f9f9;
+}
+.small-photo{
+  position: relative;
+  grid-column: 2 / 3; /* Small photos are in the second column */
+}
+.small-photo a{
+  text-decoration: none;
+  color: #f9f9f9;
+}
+.trending-recipes div{
+  overflow: hidden;
+}
+
+.trending-recipes img{
+  width: 100%;
+  height: 100%;
+}
+.trending-recipes img:hover{
+  transform: scale(1.1);
+  transition: transform 0.3s ease-in-out;
+}
+.recipe-name{
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 0.5em 0;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  text-align: center;
+  font-size: 1.2em;
+}
+.recipe-name a:hover{
+    color: #ff3d00;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20em, 1fr));
+    gap: 1rem;
+}
+.card {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    overflow: hidden;
+    text-align: center;
+    margin: 0 auto;
+}
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+.card p {
+    padding: 1rem;
+}
+
+/* CONTACT */
+
+.contact-title{
+    text-align: center;
+}
+
+.main-container{
+    flex: 1;
+    padding: 2em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #f9f9f9;
+    background: #000000;
+    padding: 3rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 50em;
+    height: auto;
+    text-align: center;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    width: 100%;
+}
+
+.form-group label {
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.contact-form button {
+    padding: 1rem 2rem;
+    margin: 1.2em;
+    background-color: #057805;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+}
+
+/* MOBILE STYLES */
+
+@media(max-width:480px){
+    .nav-container {
+        padding: 0.5em;
+    }
+
+    .logo {
+        font-size: 1.2em;
+        margin-bottom: 0.5em;
+    }
+
+    .nav-container ul li a {
+        padding: 0.8em;
+        font-size: 0.9em;
+    }
+
+    .nav-container ul ul {
+        padding-left: 1em;
+        font-size: 0.8em;
+    }
+    .footer{
+        font-size: 0.8em;
+    }
+}
+
+@media (max-width: 768px){
+    header {
+        height: 100vh;
+    }
+    .logo{
+        font-size: 1em;
+    }
+    .title{
+        text-align: center;
+    }
+    .nav-container{
+        display: flex;
+        align-items: flex-start;
+    }
+    .nav-container nav{
+        width: 40%;
+        font-size: .7em;
+    }
+    .nav-container ul{
+        flex-direction: column;
+        width: 90%;
+    }
+    .nav-container ul li{
+        width: 100%;
+        text-align: center;
+    }
+    .nav-container ul li a{
+        padding: 1em;
+        border-bottom: 1px solid #ccc;
+        width: 100%;
+    }
+    .nav-container ul ul{
+        position: static;
+        padding-left: 1em;
+    }
+    .nav-container ul li:hover > ul{
+        display: block;
+    }
+    form{
+        height: 1em;
+        width: 30%;
+    }
+    .nav-container .search-data{
+        width: 100%;
+    }
+    .featured-recipes .card{
+        margin: 1em;
+    }
+    .newsletter input[type="email"]{
+        width: 80%;
+        margin: 1em auto;
+    }
+    .footer{
+        padding: 1.5em;
+    }
+    .footer .column{
+        margin: 1em 0;
+    }
+    #trending-recipes{
+        display: flex;
+        flex-direction: column;
+    }
+}
